@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sqla-native — tooling that feels native to SQLAlchemy</title>
+    <meta
+      name="description"
+      content="Small, sharply-scoped tooling for the parts of the SQLAlchemy ecosystem that modern tooling forgot. Starting with queryspy: N+1 and query-budget detection for SQLAlchemy 2.0, sync and async."
+    >
+    <meta property="og:title" content="sqla-native">
+    <meta
+      property="og:description"
+      content="Tooling that feels native to SQLAlchemy. Starting with queryspy — N+1 detection for SQLAlchemy 2.0, sync and async."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://sqla-native.github.io/">
+    <meta name="theme-color" content="#0f1620">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">≡</span>
+        <span>sqla-native</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#packages">Packages</a>
+        <a href="#principles">Principles</a>
+        <a href="https://github.com/sqla-native">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Open-source SQLAlchemy tooling</p>
+        <h1>Tooling that feels native to SQLAlchemy.</h1>
+        <p class="lede">
+          Django developers get <code>assertNumQueries</code>, <code>nplusone</code>, and the
+          Debug Toolbar. SQLAlchemy developers get told to write their own event listener.
+          These are the missing pieces — small, sharply scoped, and held to a hard quality bar.
+        </p>
+        <div class="cta">
+          <a class="button primary" href="https://github.com/sqla-native/queryspy">queryspy on GitHub</a>
+          <a class="button" href="#packages">What's here</a>
+        </div>
+      </section>
+
+      <section id="packages" class="section">
+        <h2>Packages</h2>
+        <article class="card">
+          <header>
+            <h3><code>queryspy</code></h3>
+            <p class="tagline">N+1 and query-budget detection for SQLAlchemy 2.0 — sync and async.</p>
+          </header>
+          <pre><code>N+1 detected: 11 queries for User.addresses (lazy load)
+  triggered from app/services/users.py:28 in list_users()
+  SELECT address.id AS address_id, address.email AS address_email, ...
+  fix: .options(selectinload(User.addresses))</code></pre>
+          <p>
+            Point it at the test suite you already have. <code>pytest --queryspy-strict</code>
+            fails any test that triggers an N+1 and names the line of your code responsible,
+            with a fix you can paste. Async included — attribution walks the greenlet chain
+            SQLAlchemy runs lazy loads inside.
+          </p>
+          <p class="links">
+            <a href="https://github.com/sqla-native/queryspy">Repository</a>
+            <a href="https://github.com/sqla-native/queryspy#readme">Docs</a>
+            <a href="https://pypi.org/project/queryspy/">PyPI</a>
+          </p>
+        </article>
+        <p class="muted">More is planned. Nothing is announced until it ships.</p>
+      </section>
+
+      <section id="principles" class="section">
+        <h2>Principles</h2>
+        <dl class="principles">
+          <dt>Public API only</dt>
+          <dd>
+            No monkeypatching of SQLAlchemy internals. That is precisely why the previous
+            generation of these tools stopped working instead of being ported.
+          </dd>
+
+          <dt>A false positive is worse than a missed detection</dt>
+          <dd>
+            A tool that flags correct code gets uninstalled the same day. False-positive
+            suites are release gates here, weighted equally with detection.
+          </dd>
+
+          <dt>Measure, don't assume</dt>
+          <dd>
+            Behaviour claims in these repos are backed by scripts that were actually run
+            against a real session. Two of <code>queryspy</code>'s design decisions reversed
+            once measured.
+          </dd>
+
+          <dt>Minimal dependencies</dt>
+          <dd>
+            Every package declares the smallest runtime closure it can defend, and the
+            release gate audits that closure rather than the development tree.
+          </dd>
+        </dl>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <a href="https://github.com/sqla-native">github.com/sqla-native</a> ·
+        MIT licensed · Not affiliated with the SQLAlchemy project.
+      </p>
+    </footer>
+  </body>
+</html>
