@@ -6,12 +6,12 @@
     <title>sqla-native — tooling that feels native to SQLAlchemy</title>
     <meta
       name="description"
-      content="Small, sharply-scoped tooling for the parts of the SQLAlchemy ecosystem that modern tooling forgot. Starting with queryspy: N+1 and query-budget detection for SQLAlchemy 2.0, sync and async."
+      content="Small, sharply-scoped tooling for the parts of the SQLAlchemy ecosystem that modern tooling forgot: queryspy for N+1 and query-budget detection, pytest-sqla for per-test sessions that roll back, sync and async."
     >
     <meta property="og:title" content="sqla-native">
     <meta
       property="og:description"
-      content="Tooling that feels native to SQLAlchemy. Starting with queryspy — N+1 detection for SQLAlchemy 2.0, sync and async."
+      content="Tooling that feels native to SQLAlchemy: queryspy for N+1 detection, pytest-sqla for per-test rollback isolation, sync and async."
     >
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sqla-native.github.io/">
@@ -68,6 +68,28 @@
             <a href="https://github.com/sqla-native/queryspy">Repository</a>
             <a href="https://github.com/sqla-native/queryspy#readme">Docs</a>
             <a href="https://pypi.org/project/queryspy/">PyPI</a>
+          </p>
+        </article>
+        <article class="card">
+          <header>
+            <h3><code>pytest-sqla</code></h3>
+            <p class="tagline">Per-test SQLAlchemy 2.x sessions that roll back — sync and async.</p>
+          </header>
+          <pre><code>def test_signup(sqla_session):
+    signup(sqla_session, "ada@example.com")  # commits, as production code does
+    assert sqla_session.scalar(select(func.count(User.id))) == 1
+    # ...and the next test starts from an empty table again.</code></pre>
+          <p>
+            Every test gets a connection, session and sessionmaker inside one outer
+            transaction, so your code can <code>commit()</code> and <code>rollback()</code> as it
+            does in production and everything is undone at teardown. Async sessions open on the
+            test's own event loop, SQLite gets SQLAlchemy's savepoint fix applied for you, and a
+            commit that escapes fails the test that made it instead of leaking into the next one.
+          </p>
+          <p class="links">
+            <a href="https://github.com/sqla-native/pytest-sqla">Repository</a>
+            <a href="https://github.com/sqla-native/pytest-sqla#readme">Docs</a>
+            <a href="https://pypi.org/project/pytest-sqla/">PyPI</a>
           </p>
         </article>
         <p class="muted">More is planned. Nothing is announced until it ships.</p>
