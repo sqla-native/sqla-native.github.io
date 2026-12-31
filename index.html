@@ -98,13 +98,16 @@
       <section id="principles" class="section">
         <h2>Principles</h2>
         <dl class="principles">
-          <dt>Public API only</dt>
+          <dt>Public API first</dt>
           <dd>
-            No monkeypatching of SQLAlchemy internals. That is precisely why the previous
-            generation of these tools stopped working instead of being ported.
+            Relying on SQLAlchemy internals is why the previous generation of these tools
+            stopped working instead of being ported. <code>queryspy</code> has
+            <a href="https://github.com/sqla-native/queryspy/blob/main/docs/design.md#the-one-patch">one
+            opt-in exception</a>, for the checks no event can support, and puts everything
+            back afterwards.
           </dd>
 
-          <dt>A false positive is worse than a missed detection</dt>
+          <dt>False alarms on correct code block a release</dt>
           <dd>
             A tool that flags correct code gets uninstalled the same day. False-positive
             suites are release gates here, weighted equally with detection.
